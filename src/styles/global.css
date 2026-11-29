@@ -599,6 +599,12 @@ small {
   color: inherit;
 }
 
+/* Full-width line under the email and RSS row. */
+.footer__credit {
+  flex-basis: 100%;
+  color: var(--faint);
+}
+
 /* ===== Small screens ===== */
 @media (max-width: 34rem) {
   .impact__list {
