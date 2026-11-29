@@ -28,6 +28,6 @@ Now the services watch the secret in Vault and pick up the new password when it 
 
 ## Why boring is the point
 
-None of these would make a good conference talk. Each one was a small change to something everyone had stopped noticing because it had always been slow.
+None of it was clever. Each one was a small change to something everyone had stopped noticing because it had always been slow.
 
 That's usually where the time goes. Not in the hard problems, but in the waits people have quietly accepted. If a step in your pipeline makes you go get coffee, it's worth asking why it does that every single time.
