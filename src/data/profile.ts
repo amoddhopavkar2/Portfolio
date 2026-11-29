@@ -18,8 +18,8 @@ export const profile = {
     description:
       "Amod Dhopavkar is a software engineer at Goldman Sachs building backend and platform systems with Java, Spring Boot and Kubernetes.",
     // Bump ?v= whenever og-image.png changes: LinkedIn caches preview images by URL.
-    image: "/og-image.png?v=2",
-    imageAlt: "Amod Dhopavkar, Software Engineer: Java, Spring Boot, Kubernetes, Distributed Systems",
+    image: "/og-image.png?v=3",
+    imageAlt: "Amod Dhopavkar, software engineer at Goldman Sachs: backend and platform systems",
   },
 }
 
