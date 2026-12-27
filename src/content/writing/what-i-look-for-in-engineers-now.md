@@ -41,43 +41,21 @@ I'm particularly interested in the latter.
 
 ## What happens after the first afternoon?
 
-Suppose I start an email with *Friday works for me.*
+Suppose both engineers spend an afternoon on a particularly difficult engineering problem. By the end of it, they've both got something that *almost* works.
 
-I check my calendar, change *Friday* to *Monday*, wait for the word *Saved* to appear and close the tab.
+The first engineer decides they've spent enough time on it and moves on.
 
-I reopen the draft. *Friday works for me.*
+The second is rather bothered by the word *almost*.
 
-Two engineers spend the afternoon trying to get this to happen again. Between them, they reschedule the meeting a few hundred times. It stays on Monday.
+Why does it work a hundred times in a row and fail on the hundred and first?
 
-At five, the first engineer closes the ticket. *Unable to reproduce.*
+It takes them the better part of a week just to figure out how to make it fail again. In the process, they discover a few edge cases they hadn't considered. One of those edge cases forces them to rethink their entire approach.
 
-The second comes back the next morning and looks at how the app saves drafts. It automatically sends a copy to the server after each edit. In my case, that's one copy saying *Friday* and another saying *Monday*.
+Out goes most of that afternoon's work.
 
-*What if Friday arrived after Monday?*
+They try a different approach. It solves the original problem and introduces a couple of new ones. A few weeks and several attempts later, they finally have a solution that works reliably.
 
-The engineer tries slowing down the connection. Both copies take longer to arrive, but they still arrive in order.
-
-So they write a test that delays only the first copy.
-
-The server saves *Monday*. A moment later, the older copy arrives and overwrites it with *Friday*.
-
-They can now reproduce the bug every single time.
-
-They make the app wait for the first save to finish before sending the next one. The test passes.
-
-A few days later, I report the same bug.
-
-This time I had the draft open in two tabs. I changed Friday to Monday in one tab. Then I fixed a typo in the other, which still said Friday.
-
-Saving the typo correction put the meeting back on Friday.
-
-The first fix kept the saves in order within a single tab. Neither tab knew what the other was doing.
-
-So the engineer gives each draft a version number. Now the server can tell when a tab is editing an old copy.
-
-I try it again. This time, when I fix the typo in the old tab, the app shows me the newer draft and asks me to make the correction there. The meeting stays on Monday.
-
-If I were interviewing that engineer, I'd quite like to hear what they did when Friday came back the second time.
+If I were interviewing that engineer, I'd quite happily spend the entire hour finding out what it took to get rid of *almost*.
 
 ## A thousand days later
 
