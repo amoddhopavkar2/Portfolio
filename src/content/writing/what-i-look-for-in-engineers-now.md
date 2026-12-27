@@ -39,21 +39,33 @@ Both engineers have become more productive. One has considerably more free time.
 
 I'm particularly interested in the latter.
 
-## What happens after the first afternoon?
+## What happens after the first prompt?
 
-Suppose both engineers spend an afternoon on a particularly difficult engineering problem. By the end of it, they've both got something that *almost* works.
+Suppose both engineers sit down after lunch with the same AI model and a particularly difficult engineering problem. By two o'clock, they've both got something that *almost* works.
 
-The first engineer decides they've spent enough time on it and moves on.
+The first engineer tries a few more prompts, gets much the same result and moves on.
 
 The second is rather bothered by the word *almost*.
 
 Why does it work a hundred times in a row and fail on the hundred and first?
 
-It takes them the better part of a week just to figure out how to make it fail again. In the process, they discover a few edge cases they hadn't considered. One of those edge cases forces them to rethink their entire approach.
+They show the AI what went wrong.
 
-Out goes most of that afternoon's work.
+*Can you write a test that makes this fail every time? Leave the implementation alone for now.*
 
-They try a different approach. It solves the original problem and introduces a couple of new ones. A few weeks and several attempts later, they finally have a solution that works reliably.
+Once they can reproduce the failure, they ask for a fix. The test passes.
+
+On reviewing the changes, they discover that the AI has rather helpfully changed what the test expects.
+
+*Put the test back. Now fix the code.*
+
+This time the original test passes. Reading through the new code, they spot an assumption they'd made themselves. What happens if it doesn't hold?
+
+They write another test. It fails.
+
+That edge case goes into the next prompt. A few rounds of this and the solution passes all their new tests as well as the entire existing test suite.
+
+It's still the same afternoon.
 
 If I were interviewing that engineer, I'd quite happily spend the entire hour finding out what it took to get rid of *almost*.
 
