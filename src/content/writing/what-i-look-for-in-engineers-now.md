@@ -2,6 +2,9 @@
 title: What I look for in engineers now
 description: I spent a thousand days getting better at answering interview questions. Then I got stuck on one of my own.
 date: 2026-12-24
+socialImage:
+  src: /writing/what-i-look-for-in-engineers-now/cover.png
+  alt: "What I look for in engineers now by Amod Dhopavkar. A sketch of how AI might increase the returns on engineering effort."
 ---
 
 I spent [a thousand days solving LeetCode problems](/writing/a-thousand-days-of-leetcode/) to get better at answering interview questions.
@@ -27,9 +30,32 @@ With AI, I see two options.
 
 The numbers are arbitrary. The choice is interesting.
 
+<figure class="effort-graph">
+  <img src="/writing/what-i-look-for-in-engineers-now/effort.svg" width="520" height="330" alt="Two curves start together. As engineering effort increases, meaningful output rises more steeply with AI than without it." />
+  <figcaption>How I imagine the returns on effort might change with AI. The curves are illustrative.</figcaption>
+</figure>
+
 Both engineers have become more productive. One has considerably more free time. The other has considerably more things they want to build.
 
 I'm particularly interested in the latter.
+
+## What happens after the first afternoon?
+
+There's a small problem with my answer so far. All I've established is that the second engineer is rather keen on starting things.
+
+Suppose I spend an afternoon building a little tool that imports a thousand rows from a spreadsheet. It works beautifully.
+
+The following morning, someone sends me a different spreadsheet. The import fails on row 743.
+
+Let's say it takes me all of five minutes to fix row 743. What happens to the first 742 rows when I run the thing again?
+
+Now suppose the spreadsheet is a list of people to be paid.
+
+I'd quite like to see that import fail on every single row, in turn, and make sure everyone gets paid exactly once. I could probably get AI to write most of that test for me in an afternoon as well.
+
+There's considerably less joy in spending the next three weeks figuring out why, every so often, the test insists I've paid someone twice.
+
+If I were interviewing the engineer who built it, I'd much rather hear about those three weeks.
 
 ## A thousand days later
 
