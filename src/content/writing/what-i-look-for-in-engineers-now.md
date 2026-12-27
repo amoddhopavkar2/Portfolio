@@ -41,33 +41,43 @@ I'm particularly interested in the latter.
 
 ## What happens after the first afternoon?
 
-Suppose I type *I can make it on Friday* in an email, glance at my calendar and change *can* to *can't*. I wait for the word *Saved* to appear and close the tab.
+Suppose I start an email with *Friday works for me.*
 
-When I reopen the draft, I can make it on Friday again.
+I check my calendar, change *Friday* to *Monday*, wait for the word *Saved* to appear and close the tab.
 
-Both engineers spend an afternoon trying to reproduce this. Between them, they've made and cancelled several hundred plans for Friday. The draft is correct every single time.
+I reopen the draft. *Friday works for me.*
+
+Two engineers spend the afternoon trying to get this to happen again. Between them, they reschedule the meeting a few hundred times. It stays on Monday.
 
 At five, the first engineer closes the ticket. *Unable to reproduce.*
 
-The second comes back the following morning determined to make it fail every single time.
+The second comes back the next morning and looks at how the app saves drafts. It automatically sends a copy to the server after each edit. In my case, that's one copy saying *Friday* and another saying *Monday*.
 
-They try slowing down the network. All this does is make them wait considerably longer for the correct draft.
+*What if Friday arrived after Monday?*
 
-Then it occurs to them that they've been slowing down *both* saves.
+The engineer tries slowing down the connection. Both copies take longer to arrive, but they still arrive in order.
 
-They write a little test that holds up the first autosave until the second one has gone through. The older draft overwrites the newer one.
+So they write a test that delays only the first copy.
 
-I'm free on Friday.
+The server saves *Monday*. A moment later, the older copy arrives and overwrites it with *Friday*.
 
-They get the editor to wait for each save to finish before sending the next one. The test passes. A few days later, the bug turns up again.
+They can now reproduce the bug every single time.
 
-It turns out I had the same draft open in two tabs. Each was rather diligently sending one save at a time.
+They make the app wait for the first save to finish before sending the next one. The test passes.
 
-Eventually, they give each draft a version number. If a tab tries to overwrite a newer version, the server rejects the save and the editor lets me choose between the two drafts.
+A few days later, I report the same bug.
 
-They try it again with two tabs open and the saves arriving in the wrong order. This time, my *can't* survives.
+This time I had the draft open in two tabs. I changed Friday to Monday in one tab. Then I fixed a typo in the other, which still said Friday.
 
-If I were interviewing the second engineer, I'd quite like to know what they tried between five o'clock that afternoon and their first failing test.
+Saving the typo correction put the meeting back on Friday.
+
+The first fix kept the saves in order within a single tab. Neither tab knew what the other was doing.
+
+So the engineer gives each draft a version number. Now the server can tell when a tab is editing an old copy.
+
+I try it again. This time, when I fix the typo in the old tab, the app shows me the newer draft and asks me to make the correction there. The meeting stays on Monday.
+
+If I were interviewing that engineer, I'd quite like to hear what they did when Friday came back the second time.
 
 ## A thousand days later
 
