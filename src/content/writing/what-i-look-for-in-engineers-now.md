@@ -41,33 +41,21 @@ I'm particularly interested in the latter.
 
 ## What happens after the first afternoon?
 
-Suppose I type *I can make it on Friday* in an email, glance at my calendar and change *can* to *can't*. I wait for the word *Saved* to appear and close the tab.
+Suppose both engineers spend an afternoon on a particularly difficult engineering problem. By the end of it, they've both got something that *almost* works.
 
-When I reopen the draft, I can make it on Friday again.
+The first engineer decides they've spent enough time on it and moves on.
 
-Both engineers spend an afternoon trying to reproduce this. Between them, they've made and cancelled several hundred plans for Friday. The draft is correct every single time.
+The second is rather bothered by the word *almost*.
 
-At five, the first engineer closes the ticket. *Unable to reproduce.*
+Why does it work a hundred times in a row and fail on the hundred and first?
 
-The second comes back the following morning determined to make it fail every single time.
+It takes them the better part of a week just to figure out how to make it fail again. In the process, they discover a few edge cases they hadn't considered. One of those edge cases forces them to rethink their entire approach.
 
-They try slowing down the network. All this does is make them wait considerably longer for the correct draft.
+Out goes most of that afternoon's work.
 
-Then it occurs to them that they've been slowing down *both* saves.
+They try a different approach. It solves the original problem and introduces a couple of new ones. A few weeks and several attempts later, they finally have a solution that works reliably.
 
-They write a little test that holds up the first autosave until the second one has gone through. The older draft overwrites the newer one.
-
-I'm free on Friday.
-
-They get the editor to wait for each save to finish before sending the next one. The test passes. A few days later, the bug turns up again.
-
-It turns out I had the same draft open in two tabs. Each was rather diligently sending one save at a time.
-
-Eventually, they give each draft a version number. If a tab tries to overwrite a newer version, the server rejects the save and the editor lets me choose between the two drafts.
-
-They try it again with two tabs open and the saves arriving in the wrong order. This time, my *can't* survives.
-
-If I were interviewing the second engineer, I'd quite like to know what they tried between five o'clock that afternoon and their first failing test.
+If I were interviewing that engineer, I'd quite happily spend the entire hour finding out what it took to get rid of *almost*.
 
 ## A thousand days later
 
