@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="330" viewBox="0 0 520 330" role="img" aria-labelledby="title desc">
+  <title id="title">The returns on individual effort</title>
+  <desc id="desc">Conceptual illustration of a steeper rise in meaningful output with AI assistance for the same engineering effort.</desc>
+  <style>
+    text { font: 22px Georgia, serif; }
+    .axis { color: #544c49; }
+    .base { color: #554e60; }
+    .ai { color: #6041af; }
+    @media (prefers-color-scheme: dark) {
+      .axis { color: #dbd6d1; }
+      .base { color: #cbc5d4; }
+      .ai { color: #c2b2ff; }
+    }
+  </style>
+  <g class="axis" fill="currentColor">
+    <text x="12" y="23">Meaningful output</text>
+    <text x="502" y="317" text-anchor="end">Engineering effort</text>
+    <path d="M22 43V278H501M16 51L22 43L28 51M493 272L501 278L493 284" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  </g>
+  <g class="ai" fill="currentColor">
+    <path d="M23 277C178 229 307 186 469 44L469 180Q250 219 23 277Z" opacity=".11"/>
+    <path d="M23 277C178 229 307 186 469 44" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="469" cy="44" r="5"/>
+    <text x="412" y="54" text-anchor="end">With AI</text>
+  </g>
+  <g class="base" fill="currentColor">
+    <path d="M23 277Q250 219 469 180" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="9 6"/>
+    <circle cx="469" cy="180" r="4"/>
+    <text x="472" y="230" text-anchor="end">Without AI</text>
+  </g>
+</svg>

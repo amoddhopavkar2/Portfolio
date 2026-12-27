@@ -7,12 +7,14 @@ interface Props {
   title?: string
   description?: string
   noindex?: boolean
+  socialImage?: { src: string; alt: string }
 }
 
-const { title = profile.seo.title, description = profile.seo.description, noindex = false } = Astro.props
+const { title = profile.seo.title, description = profile.seo.description, noindex = false, socialImage } = Astro.props
 const site = Astro.site ?? new URL("https://amoddhopavkar.com")
 const canonical = new URL(Astro.url.pathname, site).href
-const image = new URL(profile.seo.image, site).href
+const image = new URL(socialImage?.src ?? profile.seo.image, site).href
+const imageAlt = socialImage?.alt ?? profile.seo.imageAlt
 ---
 
 <!doctype html>
@@ -44,12 +46,12 @@ const image = new URL(profile.seo.image, site).href
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={profile.seo.imageAlt} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
-    <meta name="twitter:image:alt" content={profile.seo.imageAlt} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",

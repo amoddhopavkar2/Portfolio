@@ -9,6 +9,7 @@ const writing = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
+    socialImage: z.object({ src: z.string(), alt: z.string() }).optional(),
     draft: z.boolean().default(false),
   }),
 })
