@@ -1,6 +1,6 @@
 ---
 title: What I look for in engineers now
-description: Building with AI every day changed how I interview. Knowledge used to be the bar. Now it's persistence.
+description: Building with AI every day changed what I look for in engineers. Knowledge used to be the bar. Now it's persistence.
 date: 2026-12-24
 ---
 
@@ -22,7 +22,7 @@ The phrase "10x" has been floating around on our team in 2026. At first it sound
 
 With AI, every engineer faces a choice:
 
-- Work half as hard and bring 2x output.
+- Work half as hard and get a little more done.
 - Work twice as hard and bring 10x output.
 
 Everyone has the same models. The first path is comfortable: let the tool handle the heavy lifting, look productive enough, and call it a day. The second path is demanding. You review more code, take on bigger systems, verify harder edge cases, and keep iterating past the first working draft.
@@ -33,6 +33,4 @@ That's why I keep coming back to persistence.
 
 When knowledge is on tap, effort becomes the differentiator. The engineers who keep showing up, push through messy problems, and keep raising their own bar get an unfair amount of leverage from these tools.
 
-I saw a random Reddit comment recently that stuck with me: "sleep has been harder to get since Opus 5.5."
-
-That's the mindset that will likely win. In this shift, the people willing to work the hardest are the ones who will survive and thrive.
+I could be wrong about where all this goes. But if I had to pick one thing to look for today, it would be this: someone who keeps going after the first answer looks good enough.
