@@ -1,36 +1,40 @@
 ---
 title: What I look for in engineers now
-description: Building with AI every day changed what I look for in engineers. Knowledge used to be the bar. Now it's persistence.
+description: I spent a thousand days getting better at answering interview questions. Then I got stuck on one of my own.
 date: 2026-12-24
 ---
 
-Using AI coding tools every day has shifted how I think about software engineering. I've felt it more and more since Opus 5.5.
+I spent [a thousand days solving LeetCode problems](/writing/a-thousand-days-of-leetcode/) to get better at answering interview questions.
 
-I recently interviewed a few candidates for a role on my team. Sitting on the other side of the table forced a simple question: what is the one quality I want most in a teammate today?
+Recently, I interviewed a few candidates for my team and found myself struggling with one of my own.
 
-## Knowledge used to be the answer
+What's the single most important quality I'd want in an engineer today?
 
-Historically, I would have assumed the answer was knowledge: knowing a language well, remembering framework quirks, having the details in your head without looking them up.
+A couple of years ago, I'd probably have said technical knowledge. Today, I'd pick persistence.
 
-That still helps. You need enough grounding to tell when generated code is subtly wrong or when a design won't hold up in production.
+I've been using AI extensively over the past year, particularly since Opus 5.5. What's surprised me most is how much smaller the list of things I consider too ambitious to attempt has become.
 
-But raw knowledge is much cheaper now. A gap that used to slow someone down for a week can be closed in an afternoon, if you care enough to dig in.
+There's a certain joy in going from *I have absolutely no idea how to build this* to *well, that wasn't particularly difficult* in an afternoon.
 
-## Two paths
+Which brings me to the elusive 10x engineer.
 
-The phrase "10x" has been floating around on our team in 2026. At first it sounded like typical industry exaggeration. Lately I think it's real, mostly because of how wide the gap has become between two ways of using these tools.
+The number has come up quite a few times on my team this year. I'm beginning to think we've been looking at it from the wrong end.
 
-With AI, every engineer faces a choice:
+With AI, I see two options.
 
 - Work half as hard and get a little more done.
-- Work twice as hard and bring 10x output.
+- Work twice as hard and get ten times as much done.
 
-Everyone has the same models. The first path is comfortable: let the tool handle the heavy lifting, look productive enough, and call it a day. The second path is demanding. You review more code, take on bigger systems, verify harder edge cases, and keep iterating past the first working draft.
+The numbers are arbitrary. The choice is interesting.
 
-## Persistence wins
+Both engineers have become more productive. One has considerably more free time. The other has considerably more things they want to build.
 
-That's why I keep coming back to persistence.
+I'm particularly interested in the latter.
 
-When knowledge is on tap, effort becomes the differentiator. The engineers who keep showing up, push through messy problems, and keep raising their own bar get an unfair amount of leverage from these tools.
+Technical depth still matters enormously. Anyone who's spent enough time reviewing AI-generated code will appreciate the occasional luxury of knowing what they're doing.
 
-I could be wrong about where all this goes. But if I had to pick one thing to look for today, it would be this: someone who keeps going after the first answer looks good enough.
+But I suspect we're entering a period in software engineering where the returns on individual effort are going to be unusually high.
+
+And frankly, I find that rather exciting.
+
+Looking back at those thousand days of LeetCode, I think I was inadvertently preparing for the very quality I'd eventually look for in someone else.
