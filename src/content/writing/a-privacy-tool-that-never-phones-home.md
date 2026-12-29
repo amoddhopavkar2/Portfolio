@@ -2,6 +2,9 @@
 title: A privacy tool that never phones home
 description: Why ClauseGuard reads Terms of Service entirely in your browser, and what that ruled out.
 date: 2026-11-24
+socialImage:
+  src: /writing/a-privacy-tool-that-never-phones-home/cover.png
+  alt: "A privacy tool that never phones home by Amod Dhopavkar"
 ---
 
 Most of us have scrolled past thousands of words of legal text and clicked "I agree" without reading a line. Buried in those Terms of Service and privacy policies are clauses that matter: binding arbitration, waived class-action rights, permission to sell your data, subscriptions that renew quietly.

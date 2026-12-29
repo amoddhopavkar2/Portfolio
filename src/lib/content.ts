@@ -1,0 +1,55 @@
+import { parseFragment, serialize, type DefaultTreeAdapterTypes } from "parse5"
+import { getCollection, type CollectionEntry } from "astro:content"
+
+export async function publishedPosts() {
+  return (await getCollection("writing", ({ data }) => !data.draft))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+}
+
+type Element = DefaultTreeAdapterTypes.Element
+
+// Only transform trusted Markdown rendered by Astro. Keep code samples and raw text intact.
+function transform(entry: CollectionEntry<"writing" | "books">, visit: (el: Element) => void) {
+  if (!entry.rendered) throw new Error(`Missing rendered HTML for ${entry.id}`)
+  const tree = parseFragment(entry.rendered.html)
+  function walk(parent: Element | DefaultTreeAdapterTypes.DocumentFragment) {
+    for (const node of parent.childNodes) {
+      if ("tagName" in node) {
+        walk(node)
+        visit(node)
+      }
+    }
+  }
+  walk(tree)
+  return serialize(tree)
+}
+
+export function bookNotes(book: CollectionEntry<"books">) {
+  return transform(book, el => {
+    for (const attr of el.attrs) {
+      if (attr.name === "id") attr.value = `${book.id}-${attr.value}`
+      if (attr.name === "href" && attr.value.startsWith("#")) attr.value = `#${book.id}-${attr.value.slice(1)}`
+    }
+  })
+}
+
+export function essay(post: CollectionEntry<"writing">) {
+  return transform(post, el => {
+    const id = el.attrs.find(a => a.name === "id")?.value
+    if (!id || !/^h[2-6]$/.test(el.tagName)) return
+    const [link] = parseFragment('<a class="permalink" aria-label="Link to section">#</a>').childNodes
+    if ("tagName" in link) {
+      link.attrs.push({ name: "href", value: "#" + id })
+      link.parentNode = el
+      el.childNodes.push(link)
+    }
+  })
+}
+
+export function feedBody(post: CollectionEntry<"writing">, url: URL) {
+  return transform(post, el => {
+    for (const attr of el.attrs) {
+      if (attr.name === "href" || attr.name === "src") attr.value = new URL(attr.value, url).href
+    }
+  })
+}

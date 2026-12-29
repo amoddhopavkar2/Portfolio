@@ -3,12 +3,7 @@ import Page from "../layouts/Page.astro"
 import { profile } from "../data/profile"
 
 // Update this page about once a month. Change `updated` when you do.
-const updated = new Date("2026-11-25")
-const items = [
-  "Building backend and platform systems at Goldman Sachs in Salt Lake City.",
-  "Rebuilding this site to say more about me than a resume does. It's static Astro with no client-side JavaScript.",
-  "Writing again, starting with the posts on the writing page.",
-]
+const updated = new Date("2026-12-29")
 ---
 
 <Page title={`Now | ${profile.name}`} description="What I'm focused on this month.">
@@ -20,7 +15,9 @@ const items = [
     </p>
   </header>
   <ul class="now-list">
-    {items.map((item) => <li>{item}</li>)}
+    <li>Building backend and platform systems at {profile.employer} in {profile.city}.</li>
+    <li>Thinking about <a href="/writing/what-i-look-for-in-engineers-now/">what I look for in engineers</a> now that AI can get a difficult problem most of the way there in an afternoon.</li>
+    <li>Going back through <a href="/books/notes/">my reading notes</a> and picking out the books I still recommend.</li>
   </ul>
   <p class="muted">
     This is a <a href="https://nownownow.com/about" rel="noopener">now page</a>, an idea from Derek Sivers.

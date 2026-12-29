@@ -1,6 +1,6 @@
 # Portfolio
 
-Source for [amoddhopavkar.com](https://amoddhopavkar.com): a single-page, minimal portfolio built with [Astro](https://astro.build) and plain CSS, deployed on Netlify.
+Source for [amoddhopavkar.com](https://amoddhopavkar.com): a personal site with essays, projects and reading notes built with [Astro](https://astro.build) and plain CSS, deployed on Netlify.
 
 ## Stack
 
@@ -11,14 +11,15 @@ Source for [amoddhopavkar.com](https://amoddhopavkar.com): a single-page, minima
 
 ## Editing content
 
-All content lives in [`src/data/profile.ts`](src/data/profile.ts): hero, impact numbers, experience, projects and skills. Edit that file; the markup doesn't need to change. Keep it consistent with LinkedIn and the resume.
+Edit [`src/data/profile.ts`](src/data/profile.ts) for shared profile details, impact numbers, experience, projects and skills. Keep these consistent with LinkedIn and the résumé. Update the dated Now page and other personal writing in `src/pages/`.
 
-Other files:
+## Content files
 
 | Path | What it is |
 | --- | --- |
 | `src/pages/index.astro` | The home page layout |
-| `src/content/books/*.md` | One file per book, seeded from the Goodreads "read" shelf (rating = stars × 2). Add `takeaway:` or a Markdown body for notes. Covers go in `covers/` (`cover: ./covers/<slug>.jpg`), resized at build |
+| `src/content/writing/*.md` | Essays with a title, description and date. Set `draft: true` to hide a post. Use site-root paths for images. Social previews are 1200 × 630 PNGs in `public/writing/<slug>/`. |
+| `src/content/books/*.md` | One file per book, seeded from the Goodreads "read" shelf (rating = stars × 2). Use `pick:` for a short recommendation and `favorite: true` for the favorites view. Add `takeaway:` or a Markdown body for notes. Covers go in `covers/` (`cover: ./covers/<slug>.jpg`), resized at build |
 | `src/pages/404.astro` | Not-found page |
 | `src/layouts/Base.astro` | `<head>`: SEO, link-preview tags, structured data |
 | `public/resume.pdf` | Resume linked from the site |
@@ -31,8 +32,13 @@ Requires Node.js 22.23.4 or later.
 ```bash
 npm install
 npm run dev      # http://localhost:4321
-npm run build    # outputs to dist/
+npm run check    # Astro and TypeScript diagnostics
+npm run build    # builds dist/ and checks internal links, IDs, headings and scripts
 npm run preview  # serves dist/ locally
 ```
 
 After a deploy that changes the title, description or preview card, run the URL through [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh LinkedIn's cache.
+
+## Project images
+
+The ClauseGuard screenshot comes from its Chrome Web Store listing. DevCV uses its Jake’s Resume template thumbnail. PowerUp shows its sidebar HTML and CSS with illustrative Two Sum content.

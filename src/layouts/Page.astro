@@ -10,23 +10,24 @@ const hasBooks = Object.keys(import.meta.glob("../content/books/*.md")).length >
 
 const nav = [
   { href: "/writing/", label: "Writing" },
-  ...(hasBooks ? [{ href: "/books/", label: "Books" }] : []),
-  { href: "/projects/", label: "Projects" },
-  { href: "/outside/", label: "Outside" },
   { href: "/work/", label: "Work" },
+  { href: "/projects/", label: "Projects" },
+  ...(hasBooks ? [{ href: "/books/", label: "Books" }] : []),
+  { href: "/outside/", label: "Outside" },
   { href: "/now/", label: "Now" },
 ]
 const path = Astro.url.pathname.replace(/\/$/, "")
+const Name = path === "" ? "h1" : "p"
 const year = new Date().getFullYear()
 ---
 
 <Base {...Astro.props}>
   <div class="page">
     <header class="site-header">
-      <p class="site-header__name"><a href="/">{profile.name}</a></p>
+      <Name class="site-header__name"><a href="/">{profile.name}</a></Name>
       <nav class="site-nav" aria-label="Site">
         {nav.map((item) => (
-          <a href={item.href} aria-current={(path + "/").startsWith(item.href) ? "page" : undefined}>{item.label}</a>
+          <a href={item.href} aria-current={path + "/" === item.href ? "page" : path.startsWith(item.href) ? "location" : undefined}>{item.label}</a>
         ))}
       </nav>
     </header>

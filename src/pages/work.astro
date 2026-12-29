@@ -43,7 +43,7 @@ import { profile, impact, featuredJob, earlierJobs, skills } from "../data/profi
             <span class="role__dates">{role.dates}</span>
           </div>
           <ul class="role__bullets">
-            {role.bullets.map((bullet) => <li>{bullet}</li>)}
+            {role.bullets.map((bullet) => <li>{typeof bullet === "string" ? bullet : <>{bullet.text} <a href={bullet.href}>How we cut deploy times</a></>}</li>)}
           </ul>
         </div>
       ))}
@@ -65,6 +65,14 @@ import { profile, impact, featuredJob, earlierJobs, skills } from "../data/profi
           {job.summary && <p class="earlier__summary">{job.summary}</p>}
         </li>
       ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="education">
+    <h2 id="education" class="section__title">Education</h2>
+    <ul class="earlier">
+      <li><strong>Northeastern University</strong><br />MS in Computer Science · December 2024</li>
+      <li><strong>Pune Institute of Computer Technology</strong><br />BE in Information Technology · May 2021</li>
     </ul>
   </section>
 

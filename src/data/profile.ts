@@ -1,10 +1,19 @@
-// All site content lives here, so updating the portfolio never means editing markup.
+// Shared profile, experience, and project details.
 // Keep it in sync with LinkedIn and the resume: recruiters and background checks compare them.
 
+import clauseguard from "../assets/projects/clauseguard.png"
+import devcv from "../assets/projects/devcv.jpg"
+import powerup from "../assets/projects/powerup.png"
+
+const employer = "Goldman Sachs"
+const occupation = "Software Engineer"
+const city = "Salt Lake City"
+
 export const profile = {
+  employer, occupation, city,
   name: "Amod Dhopavkar",
-  role: "Software Engineer at Goldman Sachs",
-  location: "Salt Lake City, UT",
+  role: `${occupation} at ${employer}`,
+  location: `${city}, UT`,
   summary:
     "I build and run backend and platform systems: Java services on Kubernetes, data pipelines, REST APIs and auth. Promoted to Associate in 13 months.",
   email: "amoddhopavkar2@gmail.com",
@@ -14,12 +23,12 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/amoddho2/",
   },
   seo: {
-    title: "Amod Dhopavkar | Software Engineer",
+    title: `Amod Dhopavkar | ${occupation}`,
     description:
-      "Amod Dhopavkar is a software engineer at Goldman Sachs building backend and platform systems with Java, Spring Boot and Kubernetes.",
+      `Amod Dhopavkar is a ${occupation.toLowerCase()} at ${employer} building backend and platform systems with Java, Spring Boot and Kubernetes.`,
     // Bump ?v= whenever og-image.png changes: LinkedIn caches preview images by URL.
     image: "/og-image.png?v=3",
-    imageAlt: "Amod Dhopavkar, software engineer at Goldman Sachs: backend and platform systems",
+    imageAlt: `Amod Dhopavkar, ${occupation.toLowerCase()} at ${employer}: backend and platform systems`,
   },
 }
 
@@ -27,11 +36,11 @@ export type Impact = { value: string; label: string }
 
 export const impact: Impact[] = [
   { value: "30+ → <5 min", label: "Kubernetes deploy time for a production backend and UI" },
-  { value: "5K+", label: "self-service API calls that retired a weekly support release" },
+  { value: "~16,000", label: "manual tasks eliminated each year" },
   { value: "47 repos", label: "prepared for a critical security-library upgrade" },
 ]
 
-export type Role = { title: string; dates: string; bullets: string[] }
+export type Role = { title: string; dates: string; bullets: (string | { text: string; href: string })[] }
 export type Job = {
   company: string
   url?: string
@@ -42,16 +51,16 @@ export type Job = {
 
 // Current employer: full detail.
 export const featuredJob: Job = {
-  company: "Goldman Sachs",
+  company: employer,
   url: "https://www.goldmansachs.com/",
-  location: "Salt Lake City, UT",
+  location: `${city}, UT`,
   roles: [
     {
       title: "Software Engineer, Associate",
       dates: "Jan 2026 – Present",
       bullets: [
-        "Cut deploy times for a production backend and UI from 30+ minutes to under 5, and CI/CD build times by 40–50% across the team's Kubernetes services.",
-        "Built the backend for a new compliance rules engine (~45K lines, 19 database tables), plus the UI and search at the center of a new internal compliance platform.",
+        { text: "Cut deploy times for a production backend and UI from 30+ minutes to under 5, and CI/CD build times by 40–50% across the team's Kubernetes services.", href: "/writing/three-boring-kubernetes-fixes/" },
+        "Designed the data model and built the REST APIs for a compliance rules engine. Shipped the interface and search tools for the new platform.",
         "Moved a compliance app to single sign-on, ending repeated logins for every business user, and blocked non-production accounts from production APIs.",
         "Drove a critical security-library upgrade across 47 repositories, preparing every change so owners only had to test and merge.",
       ],
@@ -103,6 +112,8 @@ export const earlierJobs: Job[] = [
 export type Project = {
   name: string
   description: string
+  image: ImageMetadata
+  caption: string
   stack: string[]
   links: { label: string; url: string }[]
 }
@@ -110,6 +121,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "ClauseGuard",
+    image: clauseguard,
+    caption: "ClauseGuard flags arbitration clauses in Uber’s terms of use.",
     description:
       "Privacy-first Chrome extension that scans Terms of Service fully offline and flags 40+ risky clause types, like forced arbitration and data sale, with severity scoring.",
     stack: ["JavaScript", "Chrome Extensions"],
@@ -123,15 +136,19 @@ export const projects: Project[] = [
   },
   {
     name: "DevCV",
+    image: devcv,
+    caption: "Sample output from Jake’s Resume, one of the LaTeX templates.",
     description:
-      "Live-preview LaTeX resume builder with multiple templates, auto-save and PDF export.",
+      "A LaTeX résumé builder with live preview and autosave. Switch templates without retyping your experience, then export a PDF.",
     stack: ["React", "TypeScript", "Node.js", "LaTeX"],
     links: [{ label: "GitHub", url: "https://github.com/amoddhopavkar2/devcv.xyz" }],
   },
   {
     name: "LeetCode PowerUp",
+    image: powerup,
+    caption: "PowerUp’s sidebar with sample data for Two Sum.",
     description:
-      "Chrome extension that adds YouTube solution links and a per-problem scratchpad to LeetCode problem pages.",
+      "A Chrome extension that puts video solutions beside each problem. Notes are saved locally so you can pick up where you left off. Load it from source with your own YouTube API key.",
     stack: ["JavaScript", "YouTube Data API", "Chrome Extensions"],
     links: [{ label: "GitHub", url: "https://github.com/amoddhopavkar2/leetcode-powerup" }],
   },
@@ -144,5 +161,5 @@ export const skills: { group: string; items: string[] }[] = [
     items: ["Spring Boot", "REST / OpenAPI", "Kafka", "Postgres", "MongoDB", "Redis", "Elasticsearch"],
   },
   { group: "Infrastructure", items: ["Kubernetes", "Argo CD", "Docker", "GitLab CI/CD", "AWS", "Nginx"] },
-  { group: "AI-native dev", items: ["Claude Code skills and hooks", "agentic repo design"] },
+  { group: "AI tooling", items: ["Introduced custom Claude Code skills and hooks to my team’s repositories."] },
 ]

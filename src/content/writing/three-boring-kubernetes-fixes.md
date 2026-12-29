@@ -2,6 +2,9 @@
 title: Three boring Kubernetes fixes
 description: How my team's deploys went from over 30 minutes to under 5, without a rewrite.
 date: 2026-11-29
+socialImage:
+  src: /writing/three-boring-kubernetes-fixes/cover.png
+  alt: "Three boring Kubernetes fixes by Amod Dhopavkar"
 ---
 
 A deploy of one of our production services used to take more than 30 minutes. Push a change, start the pipeline, go do something else. If it failed near the end, you lost the afternoon.
