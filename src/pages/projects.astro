@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets"
 import Page from "../layouts/Page.astro"
 import { profile, projects } from "../data/profile"
 
@@ -29,6 +30,12 @@ const posts: Record<string, string> = {
           <p class="project__more"><a href={posts[project.name]}>Why I built it →</a></p>
         )}
         <p class="project__stack">{project.stack.join(" · ")}</p>
+        <figure>
+          <a href={project.image.src}>
+            <Image src={project.image} alt={`View full-size ${project.name} example`} widths={[300, 600, 1200]} sizes="(max-width: 640px) 90vw, 560px" />
+          </a>
+          <figcaption>{project.caption}</figcaption>
+        </figure>
       </li>
     ))}
   </ul>

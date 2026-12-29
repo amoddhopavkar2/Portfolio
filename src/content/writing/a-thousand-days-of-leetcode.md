@@ -2,6 +2,9 @@
 title: A thousand days of LeetCode
 description: I started a daily coding problem to land an internship. It turned into something else.
 date: 2026-11-25
+socialImage:
+  src: /writing/a-thousand-days-of-leetcode/cover.png
+  alt: "A thousand days of LeetCode by Amod Dhopavkar"
 ---
 
 On November 26, 2022, I had just landed in the US to start a master's degree. I had one goal: get an internship.

@@ -1,25 +1,31 @@
 ---
 import Page from "../../layouts/Page.astro"
 import { profile } from "../../data/profile"
-import { getCollection, render } from "astro:content"
+import { publishedPosts, essay } from "../../lib/content"
 
 export async function getStaticPaths() {
-  const posts = await getCollection("writing", ({ data }) => !data.draft)
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }))
+  const posts = await publishedPosts()
+  return posts.map((post, i) => {
+    const next = posts[(i + 1) % posts.length]
+    return { params: { id: post.id }, props: { post, next: posts.length > 1 ? next : undefined } }
+  })
 }
 
-const { post } = Astro.props
-const { Content } = await render(post)
+const { post, next } = Astro.props
 const date = post.data.date.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
 ---
 
-<Page title={`${post.data.title} | ${profile.name}`} description={post.data.description} socialImage={post.data.socialImage}>
+<Page published={post.data.date} title={`${post.data.title} | ${profile.name}`} description={post.data.description} socialImage={post.data.socialImage}>
   <article class="prose">
     <header class="page-header">
       <h1 class="page-title">{post.data.title}</h1>
       <p class="post-date"><time datetime={post.data.date.toISOString()}>{date}</time></p>
     </header>
-    <Content />
+    <Fragment set:html={essay(post)} />
   </article>
-  <p class="post-footer"><a href="/writing/">← All writing</a></p>
+  <footer class="post-footer">
+    <p><a href={`mailto:${profile.email}?subject=${encodeURIComponent("Re: " + post.data.title)}`}>Reply by email</a></p>
+    {next && <p>Another essay → <a href={`/writing/${next.id}/`}>{next.data.title}</a></p>}
+    <p><a href="/writing/">← All writing</a></p>
+  </footer>
 </Page>

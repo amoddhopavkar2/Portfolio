@@ -7,6 +7,7 @@ takeaway: "Naval Ravikant's thoughts on building wealth (specific knowledge, lev
 read: 2021-01-11
 goodreads: https://www.goodreads.com/book/show/54898389-the-almanack-of-naval-ravikant
 favorite: true
+pick: "When I read this, I wrote “Best book I’ve read to date” at the top of my notes."
 ---
 
 ### My notes

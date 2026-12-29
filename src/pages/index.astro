@@ -1,45 +1,35 @@
 ---
 import Page from "../layouts/Page.astro"
 import { profile } from "../data/profile"
-import { getCollection } from "astro:content"
+import { publishedPosts } from "../lib/content"
 
-const posts = (await getCollection("writing", ({ data }) => !data.draft))
-  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
-  .slice(0, 3)
-
+const posts = (await publishedPosts()).slice(0, 3)
 const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
 ---
 
 <Page>
   <article class="prose home">
-    <p class="home__role">
-      Software engineer at Goldman Sachs{" · "}
-      <a href={profile.links.resume}>Resume</a>{" · "}
-      <a href={profile.links.github} rel="me noopener">GitHub</a>{" · "}
-      <a href={profile.links.linkedin} rel="me noopener">LinkedIn</a>
-    </p>
-
     <p>
-      I'm Amod. I live in Salt Lake City and build backend and platform systems at Goldman Sachs:
-      Java services on Kubernetes, data pipelines, APIs and authentication.
+      I'm Amod, a {profile.occupation.toLowerCase()} living in {profile.city}.
+      I build backend and platform systems at {profile.employer}.
     </p>
-
     <p>
       I moved to the US in 2022 for a master's in computer science at Northeastern.
-      Since then I have solved a LeetCode problem every day for a thousand days,
-      visited all five of Utah's national parks, and in June{" "}
-      <a href="/outside/#skydive">jumped out of a plane near San Diego</a>.
+      In August 2025 I finished <a href="/writing/a-thousand-days-of-leetcode/">a thousand days of LeetCode</a>.
+      I've visited <a href="/outside/#mighty-5">all five of Utah's national parks</a>{" "}
+      and in June 2026 I <a href="/outside/#skydive">jumped out of a plane near San Diego</a>.
     </p>
-
     <p>
-      I read mostly non-fiction. I build small tools I want to use myself, like{" "}
-      <a href="/projects/#clauseguard">ClauseGuard</a>. When I'm not at a keyboard I'm usually
-      planning the next trip or watching a Formula 1 race.
+      I read <a href="/books/">mostly non-fiction</a>. I build small tools I want to use myself,
+      like <a href="/projects/#clauseguard">ClauseGuard</a>. Away from the keyboard,
+      I'm usually planning my next trip or watching Formula 1.
     </p>
-
-    <p>
-      The best way to reach me is <a href={`mailto:${profile.email}`}>email</a>.
-    </p>
+    <nav class="hero__links" aria-label="Profiles">
+      <a href={profile.links.resume}>Resume (PDF)</a>
+      <a href={profile.links.github} rel="me">GitHub</a>
+      <a href={profile.links.linkedin} rel="me">LinkedIn</a>
+      <a href={`mailto:${profile.email}`}>Email</a>
+    </nav>
   </article>
 
   {posts.length > 0 && (
@@ -53,6 +43,7 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month:
           </li>
         ))}
       </ul>
+      <p class="more"><a href="/writing/">All writing →</a></p>
     </section>
   )}
 </Page>

@@ -7,6 +7,7 @@ takeaway: "Tiny habits compound. Focus on systems instead of goals, build habits
 read: 2021-01-13
 goodreads: https://www.goodreads.com/book/show/54615491-atomic-habits
 favorite: true
+pick: "Make the first step of a new habit small enough to finish in two minutes."
 ---
 
 ### My notes
