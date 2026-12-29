@@ -89,6 +89,8 @@ h4 {
   font-family: var(--heading);
   font-weight: var(--heading-weight);
   line-height: 1.2;
+  /* Spectral SC defaults to old-style figures, where 10 looks like IO. */
+  font-variant-numeric: lining-nums;
 }
 
 h1 {
