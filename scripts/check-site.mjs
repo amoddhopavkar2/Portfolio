@@ -24,6 +24,11 @@ for (const file of files) {
     }
     const target = attrs.href ?? attrs.src ?? (attrs.property === "og:image" ? attrs.content : undefined)
     if (target) links.push({ file, target })
+    // Astro emits comma-separated local image candidates with width or density descriptors.
+    for (const candidate of attrs.srcset?.split(",") ?? []) {
+      const [src] = candidate.trim().split(/\s+/)
+      if (src.startsWith("/")) links.push({ file, target: src })
+    }
     node.childNodes?.forEach(visit)
   }
   visit(parse(readFileSync(`dist/${file}`, "utf8")))

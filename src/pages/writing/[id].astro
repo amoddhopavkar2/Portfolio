@@ -25,7 +25,7 @@ const date = post.data.date.toLocaleDateString("en-US", { year: "numeric", month
   </article>
   <footer class="post-footer">
     <p><a href={`mailto:${profile.email}?subject=${encodeURIComponent("Re: " + post.data.title)}`}>Reply by email</a></p>
-    {next && <p>Next essay → <a href={`/writing/${next.id}/`}>{next.data.title}</a></p>}
+    {next && <p>Another essay → <a href={`/writing/${next.id}/`}>{next.data.title}</a></p>}
     <p><a href="/writing/">← All writing</a></p>
   </footer>
 </Page>

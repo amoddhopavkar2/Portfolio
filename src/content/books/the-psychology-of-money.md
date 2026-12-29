@@ -7,7 +7,7 @@ takeaway: "Doing well with money is mostly about behavior, not intelligence: sav
 read: 2021-02-24
 goodreads: https://www.goodreads.com/book/show/41881472-the-psychology-of-money
 favorite: true
-pick: "I keep coming back to how hard it is to decide what “enough” means."
+pick: "How do you decide what “enough” means when the goal keeps moving?"
 ---
 
 ### My notes

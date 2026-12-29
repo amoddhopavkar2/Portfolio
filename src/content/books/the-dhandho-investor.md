@@ -7,7 +7,7 @@ takeaway: "Mohnish Pabrai's low-risk, high-return approach to value investing, m
 read: 2021-01-16
 goodreads: https://www.goodreads.com/book/show/500514.The_Dhandho_Investor
 favorite: true
-pick: "The first question I’d ask about a bet is how little I stand to lose if I’m wrong."
+pick: "Before placing a bet, ask how much you stand to lose if you’re wrong."
 ---
 
 ### My notes

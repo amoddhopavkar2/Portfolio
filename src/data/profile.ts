@@ -2,7 +2,8 @@
 // Keep it in sync with LinkedIn and the resume: recruiters and background checks compare them.
 
 import clauseguard from "../assets/projects/clauseguard.png"
-import devcv from "../assets/projects/devcv.jpg"
+import devcv from "../assets/projects/devcv.png"
+import sample from "../assets/projects/devcv.jpg"
 import powerup from "../assets/projects/powerup.png"
 
 const employer = "Goldman Sachs"
@@ -137,11 +138,14 @@ export const projects: Project[] = [
   {
     name: "DevCV",
     image: devcv,
-    caption: "Sample output from Jake’s Resume, one of the LaTeX templates.",
+    caption: "Editing a sample résumé in DevCV before generating the PDF.",
     description:
-      "A LaTeX résumé builder with live preview and autosave. Switch templates without retyping your experience, then export a PDF.",
+      "Choose a LaTeX template, fill in your experience and generate a PDF without editing the LaTeX source.",
     stack: ["React", "TypeScript", "Node.js", "LaTeX"],
-    links: [{ label: "GitHub", url: "https://github.com/amoddhopavkar2/devcv.xyz" }],
+    links: [
+      { label: "Sample résumé", url: sample.src },
+      { label: "GitHub", url: "https://github.com/amoddhopavkar2/devcv.xyz" },
+    ],
   },
   {
     name: "LeetCode PowerUp",

@@ -48,12 +48,12 @@ const iso = (d: Date) => d.toISOString().slice(0, 10)
   <header class="page-header">
     <h1 class="page-title">Books</h1>
     <p class="page-lede">
-      {all.length} books on my shelf. I finished {all.filter(book => book.data.finished).length}
+      {all.length} books on my shelf. I finished {all.filter(book => book.data.finished).length}{" "}
       and gave {all.filter(book => book.data.rating !== undefined).length} a rating out of 10.
     </p>
     {sort === "best" && picks.length > 0 && (
       <section class="picks">
-        <h2>Books I keep recommending</h2>
+        <h2>From my favorites</h2>
         <ul>
           {picks.map(({ id, data }) => <li><a href={`#${id}`}>{data.title}</a> — {data.pick}</li>)}
         </ul>

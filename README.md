@@ -41,4 +41,4 @@ After a deploy that changes the title, description or preview card, run the URL 
 
 ## Project images
 
-The ClauseGuard screenshot comes from its Chrome Web Store listing. DevCV uses its Jake’s Resume template thumbnail. PowerUp shows its sidebar HTML and CSS with illustrative Two Sum content.
+The ClauseGuard screenshot comes from its Chrome Web Store listing. DevCV shows the editor with sample data and links to its Jake’s Resume template thumbnail. PowerUp shows its sidebar HTML and CSS with illustrative Two Sum content.

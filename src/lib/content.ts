@@ -33,13 +33,21 @@ export function bookNotes(book: CollectionEntry<"books">) {
   })
 }
 
+function headingText(node: DefaultTreeAdapterTypes.ChildNode): string {
+  if ("value" in node) return node.value
+  return "childNodes" in node ? node.childNodes.map(headingText).join("") : ""
+}
+
 export function essay(post: CollectionEntry<"writing">) {
   return transform(post, el => {
     const id = el.attrs.find(a => a.name === "id")?.value
     if (!id || !/^h[2-6]$/.test(el.tagName)) return
-    const [link] = parseFragment('<a class="permalink" aria-label="Link to section">#</a>').childNodes
+    const [link] = parseFragment('<a class="permalink">#</a>').childNodes
     if ("tagName" in link) {
-      link.attrs.push({ name: "href", value: "#" + id })
+      link.attrs.push(
+        { name: "href", value: "#" + id },
+        { name: "aria-label", value: "Link to " + headingText(el) },
+      )
       link.parentNode = el
       el.childNodes.push(link)
     }

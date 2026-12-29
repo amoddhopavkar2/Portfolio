@@ -10,14 +10,14 @@ const updated = new Date("2026-12-29")
   <header class="page-header">
     <h1 class="page-title">Now</h1>
     <p class="page-lede">
-      What I'm focused on at the moment. Updated
+      What I'm focused on at the moment. Updated{" "}
       <time datetime={updated.toISOString().slice(0, 10)}>{updated.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time>.
     </p>
   </header>
   <ul class="now-list">
     <li>Building backend and platform systems at {profile.employer} in {profile.city}.</li>
     <li>Thinking about <a href="/writing/what-i-look-for-in-engineers-now/">what I look for in engineers</a> now that AI can get a difficult problem most of the way there in an afternoon.</li>
-    <li>Going back through <a href="/books/notes/">my reading notes</a> and picking out the books I still recommend.</li>
+    <li>Making <a href="/books/notes/">my reading notes</a> easier to find. You can now browse just the books with notes.</li>
   </ul>
   <p class="muted">
     This is a <a href="https://nownownow.com/about" rel="noopener">now page</a>, an idea from Derek Sivers.

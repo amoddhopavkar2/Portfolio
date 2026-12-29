@@ -679,6 +679,13 @@ small {
     margin-top: 3rem;
   }
 
+  .skills__row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (max-width: 38rem) {
   .impact__list {
     grid-template-columns: 1fr;
     gap: 0.75rem;
@@ -693,11 +700,6 @@ small {
   .impact__value {
     min-width: 8.5rem;
     font-size: 1.25rem;
-  }
-
-  .skills__row {
-    grid-template-columns: 1fr;
-    gap: 0;
   }
 }
 
