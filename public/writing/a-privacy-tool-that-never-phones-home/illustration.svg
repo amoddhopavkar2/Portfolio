@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 216" width="600" height="216">
+  <style>
+    svg { color: #523697; background: #f4e7e3 }
+    .paper { fill: #fff3e9 }
+    .wash { fill: #d4c6ef }
+    .ink { fill: currentColor }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #c7b1ff; background: #201e28 }
+      .paper { fill: #292535 }
+      .wash { fill: #544576 }
+    }
+  </style>
+  <defs>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V5" stroke="currentColor" stroke-width="1.6"/>
+    </pattern>
+    <pattern id="lines" width="52" height="15" patternUnits="userSpaceOnUse">
+      <path d="M0 7h41" stroke="currentColor" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 65H600V160H0Z" fill="url(#lines)" opacity=".22" stroke="none"/>
+    <g transform="rotate(-8 280 108)">
+      <path d="M212 29h108l28 28v133H212Z" fill="url(#hatch)"/>
+      <path d="M222 20h108l28 28v133H222Z" class="paper"/>
+      <path d="M330 20v28h28Z" class="wash"/>
+      <path d="M239 64h86v13h-86ZM239 108h70v13h-70Z" class="wash" stroke="none"/>
+      <path d="M242 43h45" stroke-width="5"/>
+      <path d="M242 70h78m-78 14h96m-96 14h68m-68 16h64m-64 14h97m-97 14h83m-83 14h32"/>
+    </g>
+    <path d="M330 128v-22a28 28 0 0 1 56 0v22" stroke-width="15"/>
+    <path d="M330 128v-22a28 28 0 0 1 56 0v22" stroke="#9d83dd" stroke-width="6"/>
+    <rect x="311" y="119" width="94" height="69" rx="8" class="wash"/>
+    <path d="M318 187h79q7 0 7-7v-52l-13 47Z" fill="url(#hatch)" stroke="none"/>
+    <circle cx="358" cy="147" r="8" class="ink"/>
+    <path d="M358 150v15" stroke-width="8"/>
+  </g>
+</svg>

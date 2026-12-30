@@ -2,6 +2,9 @@
 title: A thousand days of LeetCode
 description: I started a daily coding problem to land an internship. It turned into something else.
 date: 2026-11-25
+illustration:
+  src: /writing/a-thousand-days-of-leetcode/illustration.svg
+  alt: "A dotted trail climbs a mountain ridge to a flag at the summit."
 socialImage:
   src: /writing/a-thousand-days-of-leetcode/cover.png
   alt: "A thousand days of LeetCode by Amod Dhopavkar"

@@ -2,6 +2,9 @@
 title: What I look for in engineers now
 description: I spent a thousand days getting better at answering interview questions. Then I got stuck on one of my own.
 date: 2026-12-24
+illustration:
+  src: /writing/what-i-look-for-in-engineers-now/illustration.svg
+  alt: "A magnifying glass reveals a bug hidden among lines of code."
 socialImage:
   src: /writing/what-i-look-for-in-engineers-now/cover.png
   alt: "What I look for in engineers now by Amod Dhopavkar. A sketch of how AI might increase the returns on engineering effort."

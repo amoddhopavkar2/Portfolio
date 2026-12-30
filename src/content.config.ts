@@ -9,6 +9,7 @@ const writing = defineCollection({
     title: z.string().trim().min(1),
     description: z.string().trim().min(1),
     date: z.coerce.date(),
+    illustration: z.object({ src: z.string().startsWith("/writing/"), alt: z.string().trim().min(1) }).optional(),
     socialImage: z.object({ src: z.string(), alt: z.string() }).optional(),
     draft: z.boolean().default(false),
   }),

@@ -334,6 +334,48 @@ small {
   font-size: 1.05rem;
 }
 
+.essay-art {
+  display: block;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.writing-entry.illustrated {
+  --thumb: clamp(6rem, 24vw, 9rem);
+  position: relative;
+  padding-right: calc(var(--thumb) + 1rem);
+  min-height: calc(var(--thumb) * 7 / 12);
+}
+
+.writing-entry img {
+  position: absolute;
+  top: 0.25rem;
+  right: 0;
+  width: var(--thumb);
+  height: auto;
+  aspect-ratio: 12 / 7;
+  object-fit: cover;
+}
+
+@media (max-width: 32rem) {
+  .writing-entry.illustrated {
+    padding-right: 0;
+  }
+
+  .writing-entry.illustrated > a,
+  .writing-entry.illustrated > time {
+    padding-right: calc(var(--thumb) + 0.75rem);
+  }
+
+  .writing-entry.illustrated > a {
+    min-height: calc(var(--thumb) * 7 / 12 - 1rem);
+  }
+
+  .writing-entry p {
+    margin-top: 0.4rem;
+  }
+}
+
 /* ===== Impact strip (work page) ===== */
 .impact {
   margin-top: 2.5em;

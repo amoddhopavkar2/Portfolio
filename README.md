@@ -18,7 +18,7 @@ Edit [`src/data/profile.ts`](src/data/profile.ts) for shared profile details, im
 | Path | What it is |
 | --- | --- |
 | `src/pages/index.astro` | The home page layout |
-| `src/content/writing/*.md` | Essays with a title, description and date. Set `draft: true` to hide a post. Use site-root paths for images. Social previews are 1200 × 630 PNGs in `public/writing/<slug>/`. |
+| `src/content/writing/*.md` | Essays with a title, description and date. Set `draft: true` to hide a post. Use site-root paths for images. Optional `illustration` fields (`src` and `alt`) supply the article header and centered thumbnail crop. Use a 600 × 216 SVG with the subject near the center. Social previews are 1200 × 630 PNGs in `public/writing/<slug>/`. |
 | `src/content/books/*.md` | One file per book, seeded from the Goodreads "read" shelf (rating = stars × 2). Use `pick:` for a short recommendation and `favorite: true` for the favorites view. Add `takeaway:` or a Markdown body for notes. Covers go in `covers/` (`cover: ./covers/<slug>.jpg`), resized at build |
 | `src/pages/404.astro` | Not-found page |
 | `src/layouts/Base.astro` | `<head>`: SEO, link-preview tags, structured data |

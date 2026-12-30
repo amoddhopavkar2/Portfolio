@@ -2,6 +2,9 @@
 title: Three boring Kubernetes fixes
 description: How my team's deploys went from over 30 minutes to under 5, without a rewrite.
 date: 2026-11-29
+illustration:
+  src: /writing/three-boring-kubernetes-fixes/illustration.svg
+  alt: "Three deployment packages travel in parallel, each trailing a set of speed lines."
 socialImage:
   src: /writing/three-boring-kubernetes-fixes/cover.png
   alt: "Three boring Kubernetes fixes by Amod Dhopavkar"
