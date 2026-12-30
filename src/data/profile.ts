@@ -112,6 +112,8 @@ export const earlierJobs: Job[] = [
 
 export type Project = {
   name: string
+  // One line for the homepage. The description is for the Projects page.
+  tagline: string
   description: string
   image: ImageMetadata
   caption: string
@@ -119,9 +121,13 @@ export type Project = {
   links: { label: string; url: string }[]
 }
 
+// The anchor for a project on /projects/.
+export const projectSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")
+
 export const projects: Project[] = [
   {
     name: "ClauseGuard",
+    tagline: "Flags the risky clauses in Terms of Service without sending a word of them anywhere.",
     image: clauseguard,
     caption: "ClauseGuard flags arbitration clauses in Uber’s terms of use.",
     description:
@@ -137,6 +143,7 @@ export const projects: Project[] = [
   },
   {
     name: "DevCV",
+    tagline: "LaTeX résumés without touching the LaTeX.",
     image: devcv,
     caption: "Editing a sample résumé in DevCV before generating the PDF.",
     description:
@@ -149,6 +156,7 @@ export const projects: Project[] = [
   },
   {
     name: "LeetCode PowerUp",
+    tagline: "Video solutions and your own saved notes beside each problem.",
     image: powerup,
     caption: "PowerUp’s sidebar with sample data for Two Sum.",
     description:
