@@ -312,10 +312,19 @@ small {
   margin-bottom: 0.83em;
 }
 
+/* Home has several short sections, so they sit closer together. */
+.home ~ .section .section__title {
+  margin-top: clamp(3rem, 8vw, 3.5rem);
+}
+
 /* ===== Lists of posts (date above title, sive.rs style) ===== */
 .post-list {
   display: grid;
   gap: 1.5rem;
+}
+
+.post-list--compact {
+  gap: 1rem;
 }
 
 .post-list li {

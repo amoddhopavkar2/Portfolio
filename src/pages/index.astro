@@ -1,28 +1,36 @@
 ---
+import { getCollection } from "astro:content"
 import Page from "../layouts/Page.astro"
-import { profile } from "../data/profile"
-import { publishedPosts } from "../lib/content"
+import { profile, projects, projectSlug } from "../data/profile"
+import { pickedBooks, publishedPosts } from "../lib/content"
 
+// Every list here comes from the same source as its own page, so Home never needs a separate update.
 const posts = (await publishedPosts()).slice(0, 3)
+const built = projects.slice(0, 3)
+const picks = (await pickedBooks()).slice(0, 3)
+const bookCount = (await getCollection("books")).length
+for (const [name, items] of Object.entries({ posts, projects: built, "book picks": picks })) {
+  if (items.length === 0) throw new Error(`The homepage has no ${name} to show`)
+}
 const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })
 ---
 
 <Page>
   <article class="prose home">
     <p>
-      I'm Amod, a {profile.occupation.toLowerCase()} living in {profile.city}.
-      I build backend and platform systems at {profile.employer}.
+      I'm Amod, a {profile.occupation.toLowerCase()} in {profile.city}.
+      I build backend and platform systems at {profile.employer}: Java services on Kubernetes, APIs and auth.
+      One change I made to a data pipeline saves about 16,000 manual tasks a year.{" "}
+      <a href="/work/">More about my work</a>.
     </p>
     <p>
-      I moved to the US in 2022 for a master's in computer science at Northeastern.
-      In August 2025 I finished <a href="/writing/a-thousand-days-of-leetcode/">a thousand days of LeetCode</a>.
-      I've visited <a href="/outside/#mighty-5">all five of Utah's national parks</a>{" "}
-      and in June 2026 I <a href="/outside/#skydive">jumped out of a plane near San Diego</a>.
+      I moved to the US in 2022 for a master's at Northeastern
+      and solved a LeetCode problem every day for a thousand days.
     </p>
     <p>
-      I read <a href="/books/">mostly non-fiction</a>. I build small tools I want to use myself,
-      like <a href="/projects/#clauseguard">ClauseGuard</a>. Away from the keyboard,
-      I'm usually planning my next trip or watching Formula 1.
+      Away from the keyboard, I'm usually planning a trip or watching Formula 1.
+      I've been to all five of Utah's national parks,
+      and in June 2026 I <a href="/outside/#skydive">jumped out of a plane</a>.
     </p>
     <nav class="hero__links" aria-label="Profiles">
       <a href={profile.links.resume}>Resume (PDF)</a>
@@ -32,18 +40,43 @@ const fmt = (d: Date) => d.toLocaleDateString("en-US", { year: "numeric", month:
     </nav>
   </article>
 
-  {posts.length > 0 && (
-    <section class="section" aria-labelledby="recent">
-      <h2 id="recent" class="section__title">Recent writing</h2>
-      <ul class="post-list">
-        {posts.map((post) => (
-          <li>
-            <a href={`/writing/${post.id}/`}>{post.data.title}</a>
-            <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
-          </li>
-        ))}
-      </ul>
-      <p class="more"><a href="/writing/">All writing →</a></p>
-    </section>
-  )}
+  <section class="section" aria-labelledby="recent">
+    <h2 id="recent" class="section__title">Recent writing</h2>
+    <ul class="post-list">
+      {posts.map((post) => (
+        <li>
+          <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+          <time datetime={post.data.date.toISOString()}>{fmt(post.data.date)}</time>
+          <p>{post.data.description}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a href="/writing/">All writing →</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="built">
+    <h2 id="built" class="section__title">Things I've built</h2>
+    <ul class="post-list post-list--compact">
+      {built.map((project) => (
+        <li>
+          <a href={`/projects/#${projectSlug(project.name)}`}>{project.name}</a>
+          <p>{project.tagline}</p>
+        </li>
+      ))}
+    </ul>
+    {projects.length > built.length && <p class="more"><a href="/projects/">All projects →</a></p>}
+  </section>
+
+  <section class="section" aria-labelledby="bookshelf">
+    <h2 id="bookshelf" class="section__title">From my bookshelf</h2>
+    <ul class="post-list post-list--compact">
+      {picks.map((book) => (
+        <li>
+          <a href={`/books/#${book.id}`}>{book.title}</a>
+          <p>{book.pick}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="more"><a href="/books/">All {bookCount} books →</a></p>
+  </section>
 </Page>

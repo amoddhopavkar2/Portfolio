@@ -6,6 +6,13 @@ export async function publishedPosts() {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 }
 
+// Books with a `pick` line, most recently read first.
+export async function pickedBooks() {
+  return (await getCollection("books"))
+    .flatMap(({ id, data }) => data.pick ? [{ id, title: data.title, pick: data.pick, read: data.read }] : [])
+    .sort((a, b) => b.read.valueOf() - a.read.valueOf() || a.title.localeCompare(b.title, "en"))
+}
+
 type Element = DefaultTreeAdapterTypes.Element
 
 // Only transform trusted Markdown rendered by Astro. Keep code samples and raw text intact.
