@@ -6,7 +6,6 @@ cover: ./covers/the-4-hour-workweek.jpg
 takeaway: "Tim Ferriss's case for escaping the default career path: define your fears, eliminate low-value work, automate income and use the freed time to live now instead of after retirement."
 read: 2021-01-10
 goodreads: https://www.goodreads.com/book/show/18951183-the-4-hour-work-week
-favorite: true
 ---
 
 ### My notes
