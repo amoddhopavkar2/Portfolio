@@ -7,6 +7,7 @@ takeaway: "Andre Agassi's candid memoir of a tennis career he was pushed into an
 read: 2021-04-05
 goodreads: https://www.goodreads.com/book/show/6480781-open
 favorite: true
+pick: "You can hate the thing you’re best at, until the day you choose it for yourself."
 ---
 
 ### Highlights
