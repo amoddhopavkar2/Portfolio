@@ -1,7 +1,7 @@
 ---
 title: "Zero to One"
 author: "Peter Thiel"
-rating: 10
+rating: 8
 cover: ./covers/zero-to-one.jpg
 takeaway: "Peter Thiel argues that lasting value comes from creating something new rather than copying what works, and that every great business is a kind of monopoly."
 read: 2021-04-05

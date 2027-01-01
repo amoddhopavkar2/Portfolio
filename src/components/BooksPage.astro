@@ -4,7 +4,8 @@ import { profile } from "../data/profile"
 import { getCollection, type CollectionEntry } from "astro:content"
 import { Image } from "astro:assets"
 
-import { bookNotes } from "../lib/content"
+import BookMeta from "./BookMeta.astro"
+import { hasNotes } from "../lib/content"
 export type BookSort = "best" | "newest" | "title" | "notes" | "favorites"
 
 interface Props {
@@ -25,7 +26,7 @@ const compare: Record<"best" | "newest" | "title", (a: Book, b: Book) => number>
 
 const all = await getCollection("books")
 const books = all.filter(book => {
-  if (sort === "notes") return Boolean(book.body?.trim())
+  if (sort === "notes") return hasNotes(book)
   if (sort === "favorites") return book.data.favorite
   return true
 }).sort(compare[sort === "notes" || sort === "favorites" ? "best" : sort])
@@ -37,11 +38,17 @@ const views: { key: BookSort; label: string; href: string }[] = [
   { key: "favorites", label: "Favorites", href: "/books/favorites/" },
   { key: "notes", label: "With notes", href: "/books/notes/" },
 ]
-const iso = (d: Date) => d.toISOString().slice(0, 10)
+const titles: Record<BookSort, string> = {
+  best: "Books",
+  newest: "Books, newest first",
+  title: "Books by title",
+  favorites: "Favorite books",
+  notes: "Books with notes",
+}
 ---
 
 <Page
-  title={`Books | ${profile.name}`}
+  title={`${titles[sort]} | ${profile.name}`}
   description="My reading log, with recommendations, ratings and notes."
   noindex={books.length === 0 || sort !== "best"}
 >
@@ -53,7 +60,7 @@ const iso = (d: Date) => d.toISOString().slice(0, 10)
     </p>
     {sort === "best" && picks.length > 0 && (
       <section class="picks">
-        <h2>From my favorites</h2>
+        <h2>Top picks</h2>
         <ul>
           {picks.map(({ id, data }) => <li><a href={`#${id}`}>{data.title}</a> — {data.pick}</li>)}
         </ul>
@@ -86,19 +93,9 @@ const iso = (d: Date) => d.toISOString().slice(0, 10)
             : `${book.data.title} - by ${book.data.author}`}
           <a class="permalink" href={`/books/#${book.id}`} aria-label={`Link to ${book.data.title}`}>#</a>
         </h2>
-        <p class="book__meta">
-          {book.data.rating !== undefined && <>Recommend it: <strong>{book.data.rating}</strong>/10.{" "}</>}
-          {book.data.finished ? "Finished" : "Last read"} <time datetime={iso(book.data.read)}>{iso(book.data.read)}</time>.
-          {book.data.favorite && " Favorite."}
-          {!book.data.finished && " Didn’t finish."}
-        </p>
+        <BookMeta book={book} />
         {book.data.takeaway && <p class="book__takeaway">{book.data.takeaway}</p>}
-        {book.body?.trim() && (
-          <details class="book__notes">
-            <summary aria-label={`Notes on ${book.data.title}`}>Notes</summary>
-            <div class="prose" set:html={bookNotes(book)} />
-          </details>
-        )}
+        {hasNotes(book) && <p class="book__more"><a href={`/books/${book.id}/`} aria-label={`My notes on ${book.data.title}`}>My notes →</a></p>}
       </li>
     ))}
   </ul>

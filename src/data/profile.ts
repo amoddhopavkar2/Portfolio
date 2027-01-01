@@ -1,10 +1,7 @@
 // Shared profile, experience, and project details.
 // Keep it in sync with LinkedIn and the resume: recruiters and background checks compare them.
 
-import clauseguard from "../assets/projects/clauseguard.png"
-import devcv from "../assets/projects/devcv.png"
 import sample from "../assets/projects/devcv.jpg"
-import powerup from "../assets/projects/powerup.png"
 
 const employer = "Goldman Sachs"
 const occupation = "Software Engineer"
@@ -64,6 +61,8 @@ export const featuredJob: Job = {
         "Designed the data model and built the REST APIs for a compliance rules engine. Shipped the interface and search tools for the new platform.",
         "Moved a compliance app to single sign-on, ending repeated logins for every business user, and blocked non-production accounts from production APIs.",
         "Drove a critical security-library upgrade across 47 repositories, preparing every change so owners only had to test and merge.",
+        "Root-caused production incidents, including an ingestion failure that stalled 14 datasets for 14+ hours and a 10-year-old bug that silently skipped review emails.",
+        "Introduced custom Claude Code skills and hooks to the team’s repositories, and was first in the org to run a service on JDK 25.",
       ],
     },
     {
@@ -107,6 +106,7 @@ export const earlierJobs: Job[] = [
     company: "Veritas Technologies",
     url: "https://www.veritas.com/",
     roles: [{ title: "Software Engineer", dates: "Aug 2020 – Mar 2021", bullets: [] }],
+    summary: "Network packet tracing utility for DRBD (Distributed Replicated Block Device).",
   },
 ]
 
@@ -115,8 +115,6 @@ export type Project = {
   // One line for the homepage. The description is for the Projects page.
   tagline: string
   description: string
-  image: ImageMetadata
-  caption: string
   stack: string[]
   links: { label: string; url: string }[]
 }
@@ -128,8 +126,6 @@ export const projects: Project[] = [
   {
     name: "ClauseGuard",
     tagline: "Flags the risky clauses in Terms of Service without sending a word of them anywhere.",
-    image: clauseguard,
-    caption: "ClauseGuard flags arbitration clauses in Uber’s terms of use.",
     description:
       "Privacy-first Chrome extension that scans Terms of Service fully offline and flags 40+ risky clause types, like forced arbitration and data sale, with severity scoring.",
     stack: ["JavaScript", "Chrome Extensions"],
@@ -144,8 +140,6 @@ export const projects: Project[] = [
   {
     name: "DevCV",
     tagline: "LaTeX résumés without touching the LaTeX.",
-    image: devcv,
-    caption: "Editing a sample résumé in DevCV before generating the PDF.",
     description:
       "Choose a LaTeX template, fill in your experience and generate a PDF without editing the LaTeX source.",
     stack: ["React", "TypeScript", "Node.js", "LaTeX"],
@@ -157,8 +151,6 @@ export const projects: Project[] = [
   {
     name: "LeetCode PowerUp",
     tagline: "Video solutions and your own saved notes beside each problem.",
-    image: powerup,
-    caption: "PowerUp’s sidebar with sample data for Two Sum.",
     description:
       "A Chrome extension that puts video solutions beside each problem. Notes are saved locally so you can pick up where you left off. Load it from source with your own YouTube API key.",
     stack: ["JavaScript", "YouTube Data API", "Chrome Extensions"],
@@ -173,5 +165,5 @@ export const skills: { group: string; items: string[] }[] = [
     items: ["Spring Boot", "REST / OpenAPI", "Kafka", "Postgres", "MongoDB", "Redis", "Elasticsearch"],
   },
   { group: "Infrastructure", items: ["Kubernetes", "Argo CD", "Docker", "GitLab CI/CD", "AWS", "Nginx"] },
-  { group: "AI tooling", items: ["Introduced custom Claude Code skills and hooks to my team’s repositories."] },
+  { group: "AI tooling", items: ["Claude Code (custom skills and hooks)"] },
 ]

@@ -7,6 +7,7 @@ takeaway: "David Goggins's story of going from an abusive childhood to Navy SEAL
 read: 2020-12-30
 goodreads: https://www.goodreads.com/book/show/41721428-can-t-hurt-me
 favorite: true
+pick: "Shows how far you can push your body once you’ve conquered your mind."
 ---
 
 ### My notes

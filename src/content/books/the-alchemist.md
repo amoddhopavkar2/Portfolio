@@ -1,7 +1,7 @@
 ---
 title: "The Alchemist"
 author: "Paulo Coelho"
-rating: 10
+rating: 7
 cover: ./covers/the-alchemist.jpg
 takeaway: "A fable about a shepherd boy who travels from Spain to the Egyptian pyramids to find a treasure, and learns along the way to follow his \"Personal Legend\"."
 read: 2021-01-14

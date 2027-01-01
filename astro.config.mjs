@@ -8,7 +8,8 @@ export default defineConfig({
     sitemap({
       filter: page => {
         const { pathname } = new URL(page)
-        return pathname === "/books/" || !pathname.startsWith("/books/")
+        // These reorder or filter /books/ and are noindex. Pages for single books stay in.
+        return !/^\/books\/(newest|title|favorites|notes)\/$/.test(pathname)
       },
     }),
   ],

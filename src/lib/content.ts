@@ -1,15 +1,23 @@
 import { parseFragment, serialize, type DefaultTreeAdapterTypes } from "parse5"
 import { getCollection, type CollectionEntry } from "astro:content"
 
+// Dates in lists and metadata: 2026-12-24. Prose and essay headers spell the month out.
+export const isoDate = (d: Date) => d.toISOString().slice(0, 10)
+
 export async function publishedPosts() {
   return (await getCollection("writing", ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
 }
 
+export const hasNotes = (book: CollectionEntry<"books">) => Boolean(book.body?.trim())
+
 // Books with a `pick` line, most recently read first.
 export async function pickedBooks() {
   return (await getCollection("books"))
-    .flatMap(({ id, data }) => data.pick ? [{ id, title: data.title, pick: data.pick, read: data.read }] : [])
+    .flatMap((book) => {
+      const { id, data: { title, pick, read } } = book
+      return pick ? [{ href: hasNotes(book) ? `/books/${id}/` : `/books/#${id}`, title, pick, read }] : []
+    })
     .sort((a, b) => b.read.valueOf() - a.read.valueOf() || a.title.localeCompare(b.title, "en"))
 }
 
@@ -31,12 +39,10 @@ function transform(entry: CollectionEntry<"writing" | "books">, visit: (el: Elem
   return serialize(tree)
 }
 
+// Notes are written with ### headings. On a book's own page they sit directly under the h1.
 export function bookNotes(book: CollectionEntry<"books">) {
   return transform(book, el => {
-    for (const attr of el.attrs) {
-      if (attr.name === "id") attr.value = `${book.id}-${attr.value}`
-      if (attr.name === "href" && attr.value.startsWith("#")) attr.value = `#${book.id}-${attr.value.slice(1)}`
-    }
+    if (el.tagName === "h3") el.nodeName = el.tagName = "h2"
   })
 }
 

@@ -1,13 +1,12 @@
 ---
 title: "Shoe Dog"
 author: "Phil Knight"
-rating: 10
+rating: 8
 cover: ./covers/shoe-dog.jpg
 takeaway: "Phil Knight's memoir of building Nike, from selling Japanese running shoes out of his car to a global brand, nearly going broke at every step along the way."
 read: 2021-02-16
 goodreads: https://www.goodreads.com/book/show/4030991-shoe-dog
 favorite: true
-pick: "Tell people what you need and let them surprise you with how they do it."
 ---
 
 ### My notes

@@ -1,7 +1,7 @@
 ---
 title: "The Elephant in the Brain"
 author: "Kevin Simler and Robin Hanson"
-rating: 10
+rating: 7
 cover: ./covers/the-elephant-in-the-brain.jpg
 takeaway: "Simler and Hanson argue that much of what we do (in medicine, education, charity, consumption) is driven by hidden motives like status and signaling, and that our brains hide those motives even from ourselves."
 read: 2021-02-21

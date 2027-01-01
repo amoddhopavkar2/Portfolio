@@ -1,7 +1,7 @@
 ---
 title: "A Brief History of Time"
 author: "Stephen Hawking"
-rating: 10
+rating: 8
 cover: ./covers/a-brief-history-of-time.jpg
 takeaway: "Stephen Hawking explains the big questions of cosmology (the Big Bang, black holes, the nature of time) for readers without a physics background."
 read: 2021-02-13

@@ -1,7 +1,7 @@
 ---
 title: "To Kill a Mockingbird"
 author: "Harper Lee"
-rating: 10
+rating: 7
 cover: ./covers/to-kill-a-mockingbird.jpg
 takeaway: "Scout grows up in a small Alabama town while her father, Atticus, defends a Black man falsely accused of rape. It's about empathy, conscience and what real courage looks like."
 read: 2021-01-03

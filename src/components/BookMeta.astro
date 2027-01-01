@@ -1,0 +1,17 @@
+---
+import type { CollectionEntry } from "astro:content"
+import { isoDate } from "../lib/content"
+
+interface Props {
+  book: CollectionEntry<"books">
+}
+
+const { rating, finished, read, favorite } = Astro.props.book.data
+---
+
+<p class="book__meta">
+  {rating !== undefined && <>Recommend it: <strong>{rating}</strong>/10.{" "}</>}
+  {finished ? "Finished" : "Last read"} <time datetime={isoDate(read)}>{isoDate(read)}</time>.
+  {favorite && " Favorite."}
+  {!finished && " Didn’t finish."}
+</p>
