@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content"
+import { Image } from "astro:assets"
+import BookMeta from "../../components/BookMeta.astro"
+import Page from "../../layouts/Page.astro"
+import { profile } from "../../data/profile"
+import { bookNotes, hasNotes } from "../../lib/content"
+
+// Only books with notes get a page. The rest live on the list.
+export async function getStaticPaths() {
+  return (await getCollection("books", hasNotes)).map((book) => ({ params: { book: book.id }, props: { book } }))
+}
+
+const { book } = Astro.props
+const { title, author, cover, takeaway, goodreads } = book.data
+---
+
+<Page title={`${title} by ${author}: notes | ${profile.name}`} description={takeaway ?? `My notes on ${title} by ${author}.`}>
+  <article>
+    <header class="page-header">
+      {cover && (
+        <div class="book__cover">
+          <Image src={cover} alt="" height={187} densities={[1, 2]} format="webp" loading="eager" />
+        </div>
+      )}
+      <h1 class="page-title">{title}</h1>
+      <p class="page-lede">by {author}</p>
+      <BookMeta book={book} />
+      {takeaway && <p class="book__takeaway">{takeaway}</p>}
+    </header>
+    <div class="prose book__notes" set:html={bookNotes(book)} />
+  </article>
+  <footer class="post-footer">
+    {goodreads && <p><a rel="noopener" href={goodreads}>{title} on Goodreads</a></p>}
+    <p><a href="/books/notes/">← All books with notes</a></p>
+  </footer>
+</Page>

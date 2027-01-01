@@ -527,21 +527,16 @@ small {
   margin-top: 0.5rem;
 }
 
-.book__notes summary {
+.book__more {
   margin-top: 0.5rem;
-  color: var(--link);
-  cursor: pointer;
 }
 
-.book__notes .prose {
-  margin-top: 1rem;
+.book__notes h2 {
+  margin: 1.5em 0 0.75rem;
+  font-size: 1.17em;
 }
 
-.book__notes .prose h3 {
-  margin-top: 1.5em;
-}
-
-.book__notes .prose blockquote {
+.book__notes blockquote {
   margin: 0.75em 0 0;
 }
 

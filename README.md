@@ -19,7 +19,7 @@ Edit [`src/data/profile.ts`](src/data/profile.ts) for shared profile details, im
 | --- | --- |
 | `src/pages/index.astro` | The home page: a hand-written intro, then lists that update themselves (see below) |
 | `src/content/writing/*.md` | Essays with a title, description and date. Set `draft: true` to hide a post. Use site-root paths for images. Social previews are 1200 × 630 PNGs in `public/writing/<slug>/`. |
-| `src/content/books/*.md` | One file per book, seeded from the Goodreads "read" shelf (rating = stars × 2). Use `pick:` for a short recommendation and `favorite: true` for the favorites view. Add `takeaway:` or a Markdown body for notes. Covers go in `covers/` (`cover: ./covers/<slug>.jpg`), resized at build |
+| `src/content/books/*.md` | One file per book, seeded from the Goodreads "read" shelf (ratings are out of 10, set by hand). Use `pick:` for a short recommendation and `favorite: true` for the favorites view. Add `takeaway:` for a summary. A Markdown body becomes notes at `/books/<slug>/`. Covers go in `covers/` (`cover: ./covers/<slug>.jpg`), resized at build |
 | `src/pages/404.astro` | Not-found page |
 | `src/layouts/Base.astro` | `<head>`: SEO, link-preview tags, structured data |
 | `public/resume.pdf` | Resume linked from the site |

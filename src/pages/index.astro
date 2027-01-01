@@ -71,7 +71,7 @@ for (const [name, items] of Object.entries({ posts, projects: built, "book picks
     <ul class="post-list post-list--compact">
       {picks.map((book) => (
         <li>
-          <a href={`/books/#${book.id}`}>{book.title}</a>
+          <a href={book.href}>{book.title}</a>
           <p>{book.pick}</p>
         </li>
       ))}

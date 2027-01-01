@@ -15,8 +15,8 @@ const writing = defineCollection({
 })
 
 // Books: one Markdown file per book in src/content/books/, seeded from the
-// Goodreads "read" shelf (rating = Goodreads stars x 2). The takeaway and the
-// Markdown body (detailed notes) are optional; frontmatter alone is enough.
+// Goodreads "read" shelf. Ratings are out of 10, set by hand. The takeaway and the
+// Markdown body (detailed notes, which get their own page) are optional; frontmatter alone is enough.
 const books = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/books" }),
   // Covers live in src/content/books/covers/ and are optimized at build time.
