@@ -106,6 +106,7 @@ export const earlierJobs: Job[] = [
     company: "Veritas Technologies",
     url: "https://www.veritas.com/",
     roles: [{ title: "Software Engineer", dates: "Aug 2020 – Mar 2021", bullets: [] }],
+    summary: "Network packet tracing utility for DRBD (Distributed Replicated Block Device).",
   },
 ]
 
