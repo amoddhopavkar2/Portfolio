@@ -1,7 +1,7 @@
 ---
 title: "Rich Dad Poor Dad"
 author: "Robert T. Kiyosaki"
-rating: 10
+rating: 6
 cover: ./covers/rich-dad-poor-dad.jpg
 takeaway: "Robert Kiyosaki contrasts the money lessons of his two \"dads\": the rich buy assets that put money in their pocket, while the poor and middle class buy liabilities they mistake for assets."
 read: 2021-02-04

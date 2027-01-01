@@ -1,7 +1,7 @@
 ---
 title: "The Richest Man in Babylon"
 author: "George S. Clason"
-rating: 10
+rating: 8
 cover: ./covers/the-richest-man-in-babylon.jpg
 takeaway: "Personal-finance lessons told as parables from ancient Babylon: keep a part of everything you earn, control spending, make your savings work, and protect them from loss."
 read: 2021-04-09

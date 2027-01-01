@@ -1,7 +1,7 @@
 ---
 title: "The Psychology of Money"
 author: "Morgan Housel"
-rating: 10
+rating: 8
 cover: ./covers/the-psychology-of-money.jpg
 takeaway: "Doing well with money is mostly about behavior, not intelligence: save without needing a reason, avoid ruin, let compounding run uninterrupted, and use wealth to buy control over your time."
 read: 2021-02-24

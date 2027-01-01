@@ -1,7 +1,7 @@
 ---
 title: "Open"
 author: "Andre Agassi"
-rating: 10
+rating: 9
 cover: ./covers/open.jpg
 takeaway: "Andre Agassi's candid memoir of a tennis career he was pushed into and often hated, and how he eventually chose the game for himself."
 read: 2021-04-05

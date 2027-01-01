@@ -1,7 +1,7 @@
 ---
 title: "The Subtle Art of Not Giving a F*ck"
 author: "Mark Manson"
-rating: 10
+rating: 6
 cover: ./covers/the-subtle-art-of-not-giving-a-f-ck.jpg
 takeaway: "Mark Manson argues against relentless positivity: pick a few things worth caring about, take responsibility for your problems, and get comfortable being wrong."
 read: 2021-02-09

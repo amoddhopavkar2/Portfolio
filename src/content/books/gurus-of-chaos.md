@@ -1,7 +1,7 @@
 ---
 title: "Gurus of Chaos"
 author: "Saurabh Mukherjea"
-rating: 10
+rating: 8
 cover: ./covers/gurus-of-chaos.jpg
 takeaway: "Profiles of India's most successful fund managers and investors, and the simple principles that kept their returns high across decades of market chaos."
 read: 2021-06-18

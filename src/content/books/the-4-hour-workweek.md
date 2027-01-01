@@ -1,7 +1,7 @@
 ---
 title: "The 4-Hour Workweek"
 author: "Timothy Ferriss"
-rating: 10
+rating: 7
 cover: ./covers/the-4-hour-workweek.jpg
 takeaway: "Tim Ferriss's case for escaping the default career path: define your fears, eliminate low-value work, automate income and use the freed time to live now instead of after retirement."
 read: 2021-01-10
