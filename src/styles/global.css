@@ -5,6 +5,12 @@
  * for the custom display face sive.rs uses for its headings.
  */
 
+/*
+ * Five text sizes: 40px names and page titles, 30px sections, 23.4px
+ * subheadings and impact numbers, 20px body, 14px metadata. Reuse one of these
+ * before adding another.
+ */
+
 /* ===== Tokens ===== */
 :root {
   --bg: #fff1e5;
@@ -130,7 +136,6 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
-time,
 small {
   font-family: var(--meta);
 }
@@ -171,6 +176,10 @@ small {
   gap: 1rem;
 }
 
+.page--center .section__title {
+  margin-block: 0;
+}
+
 /* ===== Site header ===== */
 .site-header {
   margin-bottom: 3.75rem;
@@ -196,7 +205,9 @@ small {
   font-size: 1em;
 }
 
-.site-nav a[aria-current],
+/* Only the exact page loses its link styling. On an essay, Writing still looks
+   clickable because it leads back to the list. */
+.site-nav a[aria-current="page"],
 .hero__links a[aria-current] {
   color: var(--text);
   text-decoration: none;
@@ -273,7 +284,7 @@ small {
 .effort-graph figcaption {
   margin-top: 0.875rem;
   color: var(--muted);
-  font: 0.95rem/1.5 var(--meta);
+  font: 0.875rem/1.5 var(--meta);
   text-align: center;
 }
 
@@ -335,12 +346,12 @@ small {
 .post-list time {
   order: -1;
   color: var(--faint);
+  font-family: var(--meta);
   font-size: 0.875rem;
 }
 
 .post-list p {
   color: var(--muted);
-  font-size: 1.05rem;
 }
 
 /* ===== Impact strip (work page) ===== */
@@ -366,7 +377,7 @@ small {
 .impact__value {
   font-family: var(--heading);
   font-weight: var(--heading-weight);
-  font-size: 1.6rem;
+  font-size: 1.17em;
   line-height: 1.15;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
@@ -448,7 +459,7 @@ small {
   display: flex;
   gap: 1rem;
   font-family: var(--meta);
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .project__description,
@@ -531,7 +542,7 @@ small {
 }
 
 .book__notes .prose blockquote {
-  margin: 0;
+  margin: 0.75em 0 0;
 }
 
 /* ===== Outside ===== */
@@ -628,26 +639,8 @@ small {
 }
 
 /* ===== Reading and navigation ===== */
-.more, .picks, .project figure {
+.more, .picks {
   margin: 1.5rem 0 0;
-}
-
-.project img {
-  display: block;
-  border: 1px solid var(--rule);
-  max-height: 23rem;
-  width: auto;
-  object-fit: contain;
-}
-
-.project figure a {
-  display: inline-block;
-  max-width: 100%;
-}
-
-.project figcaption {
-  font: 0.875rem/1.5 var(--meta);
-  color: var(--faint);
 }
 
 .picks li, .post-footer p + p {
@@ -657,7 +650,7 @@ small {
 .permalink {
   padding-inline: 0.4rem;
   color: var(--faint);
-  font: 1rem var(--meta);
+  font: 0.875rem var(--meta);
   text-decoration: none;
 }
 

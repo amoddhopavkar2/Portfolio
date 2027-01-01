@@ -49,6 +49,6 @@ npm run preview  # serves dist/ locally
 
 After a deploy that changes the title, description or preview card, run the URL through [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh LinkedIn's cache.
 
-## Project images
+## Project assets
 
-The ClauseGuard screenshot comes from its Chrome Web Store listing. DevCV shows the editor with sample data and links to its Jake’s Resume template thumbnail. PowerUp shows its sidebar HTML and CSS with illustrative Two Sum content.
+DevCV links to its Jake’s Resume template thumbnail, `src/assets/projects/devcv.jpg`.

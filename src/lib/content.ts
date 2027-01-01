@@ -1,6 +1,9 @@
 import { parseFragment, serialize, type DefaultTreeAdapterTypes } from "parse5"
 import { getCollection, type CollectionEntry } from "astro:content"
 
+// Dates in lists and metadata: 2026-12-24. Prose and essay headers spell the month out.
+export const isoDate = (d: Date) => d.toISOString().slice(0, 10)
+
 export async function publishedPosts() {
   return (await getCollection("writing", ({ data }) => !data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
